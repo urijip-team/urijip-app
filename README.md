@@ -24,3 +24,18 @@
 - Firebase Cloud Messaging (푸시 알림)
 - STOMP over WebSocket (채팅·위치·SOS 실시간 수신)
 
+## 서버 연동
+
+API는 [urijip-server](https://github.com/urijip-team/urijip-server)가 제공합니다. 서버를 로컬에서 띄우면 <http://localhost:8080/swagger-ui.html>에서 API 문서를 볼 수 있습니다.
+
+### REST
+
+- 앱 API는 `/api/...`입니다.
+- 로그인하면 Access 토큰(30분)과 Refresh 토큰(14일)을 받습니다. 요청마다 `Authorization: Bearer <Access 토큰>` 헤더를 붙이고, 만료되면 Refresh 토큰으로 다시 발급받습니다.
+- 모든 응답은 같은 형식입니다. 실패하면 `error.code`로 원인을 구분합니다.
+
+```json
+{ "success": true, "data": { }, "error": null }
+{ "success": false, "data": null, "error": { "code": "FAMILY_NOT_MEMBER", "message": "해당 가족의 멤버가 아닙니다." } }
+```
+
