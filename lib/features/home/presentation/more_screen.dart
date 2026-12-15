@@ -26,6 +26,12 @@ class MoreScreen extends ConsumerWidget {
             onTap: () => context.go('/more/notices'),
           ),
           ListTile(
+            leading: const Icon(Icons.notifications_outlined),
+            title: const Text('알림 설정'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/more/notification-settings'),
+          ),
+          ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('로그아웃'),
             onTap: () => ref.read(authControllerProvider.notifier).logout(),
