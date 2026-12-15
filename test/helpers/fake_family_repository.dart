@@ -17,8 +17,25 @@ class FakeFamilyRepository implements FamilyRepository {
   int getMyFamilyCount = 0;
   final calls = <String>[];
 
-  /// 만들기·참여가 이 예외로 실패하게 한다.
+  /// 만들기·참여·초대 코드 재발급이 이 예외로 실패하게 한다.
   ApiException? error;
+
+  List<FamilyMember> members = const [
+    FamilyMember(
+      userId: 2,
+      name: '김아이',
+      profileImageUrl: null,
+      nickname: null,
+      role: FamilyRole.member,
+    ),
+    FamilyMember(
+      userId: 1,
+      name: '김엄마',
+      profileImageUrl: null,
+      nickname: '엄마',
+      role: FamilyRole.owner,
+    ),
+  ];
 
   @override
   Future<Family> getMyFamily() async {
@@ -55,6 +72,23 @@ class FakeFamilyRepository implements FamilyRepository {
       throw error!;
     }
     return myFamily = testFamily;
+  }
+
+  @override
+  Future<List<FamilyMember>> getMembers(int familyId) async => members;
+
+  @override
+  Future<Family> reissueInviteCode(int familyId) async {
+    calls.add('reissue $familyId');
+    if (error != null) {
+      throw error!;
+    }
+    return myFamily = Family(
+      id: familyId,
+      name: myFamily!.name,
+      inviteCode: 'ZZ9999',
+      suspended: false,
+    );
   }
 
   @override
