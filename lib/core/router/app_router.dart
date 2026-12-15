@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/features/album/data/album_models.dart';
 import 'package:urijip_app/features/album/presentation/album_screen.dart';
 import 'package:urijip_app/features/album/presentation/albums_screen.dart';
+import 'package:urijip_app/features/album/presentation/photo_screen.dart';
 import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
 import 'package:urijip_app/features/auth/presentation/signup_screen.dart';
@@ -48,6 +49,19 @@ final _tabRoutes = <String, GoRoute>{
           albumId: int.parse(state.pathParameters['albumId']!),
           title: (state.extra as Album?)?.title ?? '앨범',
         ),
+        routes: [
+          // 사진은 격자에서 extra로 받는다. 없으면 앨범으로 돌아간다.
+          GoRoute(
+            path: 'photos/:photoId',
+            redirect: (context, state) => state.extra is Photo
+                ? null
+                : '/album/${state.pathParameters['albumId']}',
+            builder: (context, state) => PhotoScreen(
+              albumId: int.parse(state.pathParameters['albumId']!),
+              photo: state.extra! as Photo,
+            ),
+          ),
+        ],
       ),
     ],
   ),
