@@ -1,0 +1,17 @@
+# 정적 분석 설정. `flutter analyze`로 확인하고 CI에서도 돌린다.
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+
+linter:
+  rules:
+    always_use_package_imports: true
+    directives_ordering: true
+    prefer_single_quotes: true
+    prefer_final_locals: true
+    unawaited_futures: true
+    avoid_print: true

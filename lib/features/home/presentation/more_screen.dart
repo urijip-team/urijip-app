@@ -1,0 +1,24 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:urijip_app/features/auth/application/auth_controller.dart';
+
+/// 더보기 탭. 프로필, 알림 설정, 용돈, 문의 등을 여기에 붙인다.
+class MoreScreen extends ConsumerWidget {
+  const MoreScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('더보기')),
+      body: ListView(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.logout),
+            title: const Text('로그아웃'),
+            onTap: () => ref.read(authControllerProvider.notifier).logout(),
+          ),
+        ],
+      ),
+    );
+  }
+}
