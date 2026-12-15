@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:urijip_app/core/network/api_exception.dart';
 import 'package:urijip_app/core/providers.dart';
 import 'package:urijip_app/features/auth/data/auth_models.dart';
 import 'package:urijip_app/features/auth/data/auth_repository.dart';
@@ -74,9 +75,10 @@ class AuthController extends Notifier<AuthState> {
             .read(authRepositoryProvider)
             .logout(refreshToken: refreshToken);
       }
-    } finally {
-      await tokenStorage.clear();
-      state = const Unauthenticated();
+    } on ApiException {
+      // 서버에서 토큰을 지우지 못해도 이 기기에서는 로그아웃한다.
     }
+    await tokenStorage.clear();
+    state = const Unauthenticated();
   }
 }

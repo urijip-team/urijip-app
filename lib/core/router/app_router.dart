@@ -5,15 +5,15 @@ import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
 import 'package:urijip_app/features/auth/presentation/splash_screen.dart';
 import 'package:urijip_app/features/home/presentation/home_shell.dart';
+import 'package:urijip_app/features/home/presentation/more_screen.dart';
 import 'package:urijip_app/features/home/presentation/placeholder_screen.dart';
 
-/// 하단 탭 경로. [HomeShell]의 탭 순서와 같다.
+/// 준비 중인 하단 탭 경로. [HomeShell]의 탭 순서와 같고, 마지막 탭은 더보기다.
 const _tabs = [
   ('/map', '지도'),
   ('/chat', '채팅'),
   ('/calendar', '캘린더'),
   ('/album', '앨범'),
-  ('/more', '더보기'),
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -46,6 +46,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                 ),
               ],
             ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/more',
+                builder: (context, state) => const MoreScreen(),
+              ),
+            ],
+          ),
         ],
       ),
     ],
