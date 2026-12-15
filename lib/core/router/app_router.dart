@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:urijip_app/features/auth/presentation/login_screen.dart';
 import 'package:urijip_app/features/home/presentation/home_shell.dart';
 import 'package:urijip_app/features/home/presentation/placeholder_screen.dart';
 
@@ -16,6 +17,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/map',
     routes: [
+      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             HomeShell(navigationShell: navigationShell),
