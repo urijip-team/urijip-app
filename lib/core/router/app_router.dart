@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:urijip_app/features/album/data/album_models.dart';
+import 'package:urijip_app/features/album/presentation/album_screen.dart';
 import 'package:urijip_app/features/album/presentation/albums_screen.dart';
 import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
@@ -38,6 +40,16 @@ final _tabRoutes = <String, GoRoute>{
   '/album': GoRoute(
     path: '/album',
     builder: (context, state) => const AlbumsScreen(),
+    routes: [
+      // 앨범 이름은 목록에서 extra로 받는다. 없으면(앱 밖 링크 등) "앨범"이다.
+      GoRoute(
+        path: ':albumId',
+        builder: (context, state) => AlbumScreen(
+          albumId: int.parse(state.pathParameters['albumId']!),
+          title: (state.extra as Album?)?.title ?? '앨범',
+        ),
+      ),
+    ],
   ),
   '/calendar': GoRoute(
     path: '/calendar',
