@@ -9,6 +9,7 @@ import 'package:urijip_app/features/family/application/family_controller.dart';
 import 'package:urijip_app/features/family/data/family_models.dart';
 import 'package:urijip_app/features/family/presentation/family_create_screen.dart';
 import 'package:urijip_app/features/family/presentation/family_join_screen.dart';
+import 'package:urijip_app/features/family/presentation/family_screen.dart';
 import 'package:urijip_app/features/family/presentation/family_setup_screen.dart';
 import 'package:urijip_app/features/home/presentation/home_shell.dart';
 import 'package:urijip_app/features/home/presentation/more_screen.dart';
@@ -90,6 +91,12 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/more',
                 builder: (context, state) => const MoreScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'family',
+                    builder: (context, state) => const FamilyScreen(),
+                  ),
+                ],
               ),
             ],
           ),
