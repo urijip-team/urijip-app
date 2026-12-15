@@ -3,21 +3,30 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/core/network/api_exception.dart';
 import 'package:urijip_app/features/album/application/album_photos_controller.dart';
+import 'package:urijip_app/features/album/application/albums_controller.dart';
 import 'package:urijip_app/features/album/data/album_repository.dart';
 import 'package:urijip_app/features/album/data/photo_picker.dart';
 
 /// 앨범 안의 사진. 세 줄 격자이고, 위쪽 버튼으로 사진을 올린다.
 class AlbumScreen extends ConsumerWidget {
-  const AlbumScreen({super.key, required this.albumId, required this.title});
+  const AlbumScreen({super.key, required this.albumId});
 
   final int albumId;
-  final String title;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = albumPhotosControllerProvider(albumId);
     final photos = ref.watch(provider);
     final busy = photos.value?.busy ?? false;
+    // 이름은 앨범 목록에서 찾는다. 아래 화면(사진)의 extra가 이 경로에도 넘어오므로 extra로 받지 않는다.
+    final title =
+        ref
+            .watch(albumsControllerProvider)
+            .value
+            ?.where((album) => album.id == albumId)
+            .firstOrNull
+            ?.title ??
+        '앨범';
 
     Future<void> upload() async {
       final messenger = ScaffoldMessenger.of(context);

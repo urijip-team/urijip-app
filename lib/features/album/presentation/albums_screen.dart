@@ -58,8 +58,7 @@ class AlbumsScreen extends ConsumerWidget {
                     for (final album in list)
                       _AlbumCard(
                         album: album,
-                        onTap: () =>
-                            context.go('/album/${album.id}', extra: album),
+                        onTap: () => context.go('/album/${album.id}'),
                       ),
                   ],
                 ),
