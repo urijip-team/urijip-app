@@ -5,6 +5,10 @@ import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
 import 'package:urijip_app/features/auth/presentation/signup_screen.dart';
 import 'package:urijip_app/features/auth/presentation/splash_screen.dart';
+import 'package:urijip_app/features/calendar/data/schedule_models.dart';
+import 'package:urijip_app/features/calendar/presentation/calendar_screen.dart';
+import 'package:urijip_app/features/calendar/presentation/schedule_form_screen.dart';
+import 'package:urijip_app/features/calendar/presentation/todos_screen.dart';
 import 'package:urijip_app/features/family/application/family_controller.dart';
 import 'package:urijip_app/features/family/data/family_models.dart';
 import 'package:urijip_app/features/family/presentation/family_create_screen.dart';
@@ -20,13 +24,38 @@ import 'package:urijip_app/features/notice/presentation/notices_screen.dart';
 import 'package:urijip_app/features/profile/presentation/profile_screen.dart';
 import 'package:urijip_app/features/settings/presentation/notification_settings_screen.dart';
 
-/// 준비 중인 하단 탭 경로. [HomeShell]의 탭 순서와 같고, 마지막 탭은 더보기다.
+/// 하단 탭(경로, 제목). [HomeShell]의 탭 순서와 같고, 마지막 탭은 더보기다.
 const _tabs = [
   ('/map', '지도'),
   ('/chat', '채팅'),
   ('/calendar', '캘린더'),
   ('/album', '앨범'),
 ];
+
+/// 만든 탭의 화면. 여기에 없는 탭은 [PlaceholderScreen]이다.
+final _tabRoutes = <String, GoRoute>{
+  '/calendar': GoRoute(
+    path: '/calendar',
+    builder: (context, state) => const CalendarScreen(),
+    routes: [
+      GoRoute(path: 'todos', builder: (context, state) => const TodosScreen()),
+      // 새 일정은 ?date=2026-12-15, 고칠 일정은 extra로 받는다.
+      GoRoute(
+        path: 'schedule',
+        builder: (context, state) {
+          final schedule = state.extra as Schedule?;
+          final date = DateTime.tryParse(
+            state.uri.queryParameters['date'] ?? '',
+          );
+          return ScheduleFormScreen(
+            day: schedule?.startAt ?? date ?? DateTime.now(),
+            schedule: schedule,
+          );
+        },
+      ),
+    ],
+  ),
+};
 
 final routerProvider = Provider<GoRouter>((ref) {
   // 로그인 상태나 내 가족이 바뀌면 redirect를 다시 계산한다.
@@ -85,10 +114,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           for (final (path, title) in _tabs)
             StatefulShellBranch(
               routes: [
-                GoRoute(
-                  path: path,
-                  builder: (context, state) => PlaceholderScreen(title: title),
-                ),
+                _tabRoutes[path] ??
+                    GoRoute(
+                      path: path,
+                      builder: (context, state) =>
+                          PlaceholderScreen(title: title),
+                    ),
               ],
             ),
           StatefulShellBranch(
