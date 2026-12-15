@@ -55,3 +55,17 @@ API는 [urijip-server](https://github.com/urijip-team/urijip-server)가 제공�
 
 연결이나 구독이 거절되면 ERROR 프레임의 `message` 헤더에 에러 코드(`INVALID_TOKEN`, `FAMILY_NOT_MEMBER` 등)가 옵니다.
 
+### 푸시 알림
+
+로그인 후 FCM 기기 토큰을 서버에 등록하면 푸시를 받습니다. 앱은 `data.type`을 보고 열 화면을 고릅니다.
+
+| `data.type` | 언제 |
+| --- | --- |
+| `SOS` | 가족이 SOS를 보냈을 때 |
+| `CHAT` | 앱이 꺼져 있을 때 새 채팅 |
+| `PLACE` | 가족이 등록한 장소에 도착·출발했을 때 |
+| `SCHEDULE` | 일정 전날 20시, 당일 8시 |
+| `ALLOWANCE` | 용돈 요청·완료·거절 |
+| `INQUIRY` | 문의에 답변이 달렸을 때 |
+| `NOTICE` | 공지 |
+
