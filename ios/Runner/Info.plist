@@ -71,5 +71,7 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>가족 앨범에 사진을 올리려면 사진 보관함에 접근해야 합니다.</string>
 </dict>
 </plist>
