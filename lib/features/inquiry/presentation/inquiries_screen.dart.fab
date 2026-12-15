@@ -1,0 +1,5 @@
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.go('/more/inquiries/new'),
+        icon: const Icon(Icons.edit),
+        label: const Text('문의하기'),
+      ),
