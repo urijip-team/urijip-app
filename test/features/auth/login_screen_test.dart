@@ -5,6 +5,9 @@ import 'package:urijip_app/app.dart';
 import 'package:urijip_app/core/network/api_exception.dart';
 import 'package:urijip_app/features/auth/data/auth_models.dart';
 import 'package:urijip_app/features/auth/data/auth_repository.dart';
+import 'package:urijip_app/features/family/data/family_repository.dart';
+
+import '../../helpers/fake_family_repository.dart';
 
 void main() {
   setUp(() => FlutterSecureStorage.setMockInitialValues({}));
@@ -12,7 +15,10 @@ void main() {
   Future<void> login(WidgetTester tester, AuthRepository repository) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [authRepositoryProvider.overrideWithValue(repository)],
+        overrides: [
+          authRepositoryProvider.overrideWithValue(repository),
+          familyRepositoryProvider.overrideWithValue(FakeFamilyRepository()),
+        ],
         child: const UrijipApp(),
       ),
     );

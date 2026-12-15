@@ -3,10 +3,18 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
+import 'package:urijip_app/features/auth/presentation/signup_screen.dart';
 import 'package:urijip_app/features/auth/presentation/splash_screen.dart';
+import 'package:urijip_app/features/family/application/family_controller.dart';
+import 'package:urijip_app/features/family/data/family_models.dart';
+import 'package:urijip_app/features/family/presentation/family_create_screen.dart';
+import 'package:urijip_app/features/family/presentation/family_join_screen.dart';
+import 'package:urijip_app/features/family/presentation/family_screen.dart';
+import 'package:urijip_app/features/family/presentation/family_setup_screen.dart';
 import 'package:urijip_app/features/home/presentation/home_shell.dart';
 import 'package:urijip_app/features/home/presentation/more_screen.dart';
 import 'package:urijip_app/features/home/presentation/placeholder_screen.dart';
+import 'package:urijip_app/features/notice/presentation/notices_screen.dart';
 
 /// 준비 중인 하단 탭 경로. [HomeShell]의 탭 순서와 같고, 마지막 탭은 더보기다.
 const _tabs = [
@@ -17,22 +25,55 @@ const _tabs = [
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {
-  // 로그인 상태가 바뀌면 redirect를 다시 계산한다.
-  final authState = ValueNotifier<AuthState>(ref.read(authControllerProvider));
-  ref.listen(authControllerProvider, (_, next) => authState.value = next);
-  ref.onDispose(authState.dispose);
+  // 로그인 상태나 내 가족이 바뀌면 redirect를 다시 계산한다.
+  final session = ValueNotifier<(AuthState, AsyncValue<Family?>)>((
+    ref.read(authControllerProvider),
+    ref.read(familyControllerProvider),
+  ));
+  ref.listen(
+    authControllerProvider,
+    (_, auth) => session.value = (auth, session.value.$2),
+  );
+  ref.listen(
+    familyControllerProvider,
+    (_, family) => session.value = (session.value.$1, family),
+  );
+  ref.onDispose(session.dispose);
 
   final router = GoRouter(
     initialLocation: '/map',
-    refreshListenable: authState,
+    refreshListenable: session,
     redirect: (context, state) =>
-        _redirect(authState.value, state.matchedLocation),
+        appRedirect(session.value.$1, session.value.$2, state.matchedLocation),
     routes: [
       GoRoute(
         path: '/splash',
         builder: (context, state) => const SplashScreen(),
       ),
-      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
+        routes: [
+          GoRoute(
+            path: 'signup',
+            builder: (context, state) => const SignupScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/family-setup',
+        builder: (context, state) => const FamilySetupScreen(),
+        routes: [
+          GoRoute(
+            path: 'create',
+            builder: (context, state) => const FamilyCreateScreen(),
+          ),
+          GoRoute(
+            path: 'join',
+            builder: (context, state) => const FamilyJoinScreen(),
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             HomeShell(navigationShell: navigationShell),
@@ -51,6 +92,16 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/more',
                 builder: (context, state) => const MoreScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'family',
+                    builder: (context, state) => const FamilyScreen(),
+                  ),
+                  GoRoute(
+                    path: 'notices',
+                    builder: (context, state) => const NoticesScreen(),
+                  ),
+                ],
               ),
             ],
           ),
@@ -62,12 +113,35 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-/// 로그인하지 않았으면 로그인 화면으로, 로그인했으면 지도 탭으로 보낸다.
-String? _redirect(AuthState auth, String location) {
-  return switch (auth) {
-    AuthUnknown() => location == '/splash' ? null : '/splash',
-    Unauthenticated() => location == '/login' ? null : '/login',
-    Authenticated() =>
-      location == '/login' || location == '/splash' ? '/map' : null,
-  };
+/// 로그인과 가족 여부에 따라 갈 곳을 정한다. 그대로 두면 `null`.
+///
+/// - 토큰을 확인하거나 가족을 불러오는 중이면 `/splash`
+/// - 로그인하지 않았으면 `/login`(회원가입 포함)
+/// - 가족이 없으면 `/family-setup`(만들기·참여 포함)
+/// - 가족이 있으면 하단 탭. 로그인·가족 설정 화면에 있었다면 `/map`
+String? appRedirect(
+  AuthState auth,
+  AsyncValue<Family?> family,
+  String location,
+) {
+  String? stayUnder(String prefix) =>
+      location.startsWith(prefix) ? null : prefix;
+
+  switch (auth) {
+    case AuthUnknown():
+      return stayUnder('/splash');
+    case Unauthenticated():
+      return stayUnder('/login');
+    case Authenticated():
+      break;
+  }
+  // 불러오다 실패한 경우도 splash에서 다시 시도한다.
+  if (family.isLoading || family.hasError) {
+    return stayUnder('/splash');
+  }
+  if (family.value == null) {
+    return stayUnder('/family-setup');
+  }
+  const entryPrefixes = ['/splash', '/login', '/family-setup'];
+  return entryPrefixes.any(location.startsWith) ? '/map' : null;
 }

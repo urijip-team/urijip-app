@@ -62,12 +62,16 @@ lib/
 │   ├── router/      # go_router 설정, 로그인 여부에 따른 이동
 │   └── providers.dart
 └── features/        # 기능마다 data(API) / application(상태) / presentation(화면)
-    ├── auth/        # 로그인, 로그아웃
+    ├── auth/        # 로그인, 회원가입, 로그아웃
+    ├── family/      # 가족 만들기·참여, 우리 가족(초대 코드, 멤버)
+    ├── notice/      # 공지사항
     └── home/        # 하단 탭, 더보기
 ```
 
 - 서버를 부를 때는 `ApiClient`를 씁니다. 응답의 `data`만 돌려주고, 실패하면 `ApiException`(`code`, `message`, `statusCode`)을 던집니다.
 - Access 토큰이 만료되면(`TOKEN_EXPIRED`) 자동으로 재발급받아 다시 보냅니다. 재발급이 거절되면 로그인 화면으로 돌아갑니다.
+- 화면 이동은 `core/router/app_router.dart`의 `appRedirect`가 정합니다. 로그인하지 않았으면 `/login`, 가족이 없으면 `/family-setup`, 둘 다 되면 하단 탭으로 갑니다.
+- 화면 테스트에서는 저장소(`xxxRepositoryProvider`)를 가짜로 바꿉니다. 하단 탭까지 가는 테스트는 `test/helpers/fake_family_repository.dart`의 `FakeFamilyRepository`로 가족이 있는 상태를 만듭니다.
 - 하단 탭(지도·채팅·캘린더·앨범)은 아직 `PlaceholderScreen`입니다. 기능을 만들 때 `features/`에 폴더를 만들고 `core/router/app_router.dart`에서 바꿉니다.
 
 ## 서버 연동
