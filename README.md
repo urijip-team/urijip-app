@@ -2,8 +2,6 @@
 
 가족 안전 + 소통 앱 '우리집'의 모바일 앱입니다. 가족끼리 위치를 나누고, SOS를 보내고, 채팅·일정·사진·용돈을 함께 관리합니다.
 
-> 개발 준비 중입니다. 프로젝트를 세팅하면 이 문서를 함께 채웁니다.
-
 ## 주요 기능
 
 | 기능 | 설명 |
@@ -20,9 +18,57 @@
 
 ## 기술 스택
 
-- Flutter
-- Firebase Cloud Messaging (푸시 알림)
-- STOMP over WebSocket (채팅·위치·SOS 실시간 수신)
+| 기술 | 용도 |
+| --- | --- |
+| Flutter 3.50 (Dart 3.14) | 앱 (Android, iOS) |
+| Riverpod | 상태 관리 |
+| go_router | 화면 이동, 로그인 여부에 따른 이동 |
+| dio | HTTP 요청 (토큰 자동 첨부, 만료 시 재발급) |
+| flutter_secure_storage | 토큰 저장 (iOS Keychain, Android Keystore) |
+| flutter_lints | 정적 분석 |
+| GitHub Actions | PR마다 형식·분석·테스트 |
+
+붙일 예정: Firebase Cloud Messaging(푸시 알림), STOMP over WebSocket(채팅·위치·SOS 실시간 수신)
+
+## 시작하기
+
+준비물은 Flutter 3.50과 Android Studio(또는 Xcode)입니다. 서버([urijip-server](https://github.com/urijip-team/urijip-server))를 로컬에서 함께 띄워 둡니다.
+
+```bash
+git clone https://github.com/urijip-team/urijip-app.git
+cd urijip-app
+flutter pub get
+flutter run                                                  # iOS 시뮬레이터 (서버 http://localhost:8080)
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080  # 안드로이드 에뮬레이터
+```
+
+실제 기기에서는 내 컴퓨터의 IP를 `API_BASE_URL`로 줍니다.
+
+| 명령 | 내용 |
+| --- | --- |
+| `flutter analyze` | 정적 분석 |
+| `flutter test` | 테스트 |
+| `dart format lib test` | 코드 형식 맞추기 |
+
+## 폴더 구조
+
+```
+lib/
+├── main.dart, app.dart
+├── core/
+│   ├── config/      # 서버 주소(--dart-define)
+│   ├── network/     # ApiClient, ApiException, AuthInterceptor(토큰 첨부·재발급)
+│   ├── storage/     # TokenStorage
+│   ├── router/      # go_router 설정, 로그인 여부에 따른 이동
+│   └── providers.dart
+└── features/        # 기능마다 data(API) / application(상태) / presentation(화면)
+    ├── auth/        # 로그인, 로그아웃
+    └── home/        # 하단 탭, 더보기
+```
+
+- 서버를 부를 때는 `ApiClient`를 씁니다. 응답의 `data`만 돌려주고, 실패하면 `ApiException`(`code`, `message`, `statusCode`)을 던집니다.
+- Access 토큰이 만료되면(`TOKEN_EXPIRED`) 자동으로 재발급받아 다시 보냅니다. 재발급이 거절되면 로그인 화면으로 돌아갑니다.
+- 하단 탭(지도·채팅·캘린더·앨범)은 아직 `PlaceholderScreen`입니다. 기능을 만들 때 `features/`에 폴더를 만들고 `core/router/app_router.dart`에서 바꿉니다.
 
 ## 서버 연동
 
