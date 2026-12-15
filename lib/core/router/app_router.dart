@@ -17,6 +17,7 @@ import 'package:urijip_app/features/home/presentation/placeholder_screen.dart';
 import 'package:urijip_app/features/inquiry/presentation/inquiries_screen.dart';
 import 'package:urijip_app/features/inquiry/presentation/inquiry_form_screen.dart';
 import 'package:urijip_app/features/notice/presentation/notices_screen.dart';
+import 'package:urijip_app/features/profile/presentation/profile_screen.dart';
 import 'package:urijip_app/features/settings/presentation/notification_settings_screen.dart';
 
 /// 준비 중인 하단 탭 경로. [HomeShell]의 탭 순서와 같고, 마지막 탭은 더보기다.
@@ -96,6 +97,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/more',
                 builder: (context, state) => const MoreScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'profile',
+                    builder: (context, state) => const ProfileScreen(),
+                  ),
                   GoRoute(
                     path: 'family',
                     builder: (context, state) => const FamilyScreen(),

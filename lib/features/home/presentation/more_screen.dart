@@ -14,6 +14,12 @@ class MoreScreen extends ConsumerWidget {
       body: ListView(
         children: [
           ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: const Text('내 프로필'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/more/profile'),
+          ),
+          ListTile(
             leading: const Icon(Icons.family_restroom),
             title: const Text('우리 가족'),
             trailing: const Icon(Icons.chevron_right),
