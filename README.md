@@ -69,3 +69,8 @@ API는 [urijip-server](https://github.com/urijip-team/urijip-server)가 제공�
 | `INQUIRY` | 문의에 답변이 달렸을 때 |
 | `NOTICE` | 공지 |
 
+## 작업 방식
+
+- `main`에 직접 커밋하지 않습니다. 작업마다 `<type>/<짧은-영문-이름>` 브랜치를 만들고 PR로 합칩니다.
+- 커밋 메시지와 PR 제목은 `<type>: <한국어 설명>` 형식입니다. type은 `feat`, `fix`, `refactor`, `test`, `docs`, `chore` 중 하나입니다.
+- 기능, API, 화면은 노션 기획서(기능명세서, API 명세서)를 따릅니다.
