@@ -12,9 +12,10 @@ Future<void> openMoreMenu(
   WidgetTester tester,
   String menu, {
   List<Override> overrides = const [],
+  String accessToken = 'access',
 }) async {
   FlutterSecureStorage.setMockInitialValues({
-    'accessToken': 'access',
+    'accessToken': accessToken,
     'refreshToken': 'refresh',
   });
   await tester.pumpWidget(
