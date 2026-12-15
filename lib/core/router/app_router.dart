@@ -5,6 +5,7 @@ import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
 import 'package:urijip_app/features/auth/presentation/signup_screen.dart';
 import 'package:urijip_app/features/auth/presentation/splash_screen.dart';
+import 'package:urijip_app/features/family/presentation/family_setup_screen.dart';
 import 'package:urijip_app/features/home/presentation/home_shell.dart';
 import 'package:urijip_app/features/home/presentation/more_screen.dart';
 import 'package:urijip_app/features/home/presentation/placeholder_screen.dart';
@@ -42,6 +43,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const SignupScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/family-setup',
+        builder: (context, state) => const FamilySetupScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
