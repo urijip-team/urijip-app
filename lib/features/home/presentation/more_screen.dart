@@ -20,6 +20,12 @@ class MoreScreen extends ConsumerWidget {
             onTap: () => context.go('/more/family'),
           ),
           ListTile(
+            leading: const Icon(Icons.campaign_outlined),
+            title: const Text('공지사항'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/more/notices'),
+          ),
+          ListTile(
             leading: const Icon(Icons.logout),
             title: const Text('로그아웃'),
             onTap: () => ref.read(authControllerProvider.notifier).logout(),
