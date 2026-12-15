@@ -4,6 +4,7 @@ import 'package:urijip_app/core/format.dart';
 import 'package:urijip_app/core/network/api_exception.dart';
 import 'package:urijip_app/features/profile/application/my_profile_controller.dart';
 import 'package:urijip_app/features/profile/data/profile_repository.dart';
+import 'package:urijip_app/features/profile/presentation/withdraw_tile.dart';
 
 /// 내 프로필 수정: 이름, 생일, 상태 메시지.
 class ProfileScreen extends ConsumerWidget {
@@ -131,6 +132,9 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
             onPressed: _saving ? null : _save,
             child: const Text('저장'),
           ),
+          const SizedBox(height: 32),
+          const Divider(),
+          const WithdrawTile(),
         ],
       ),
     );

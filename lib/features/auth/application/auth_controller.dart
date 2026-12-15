@@ -90,7 +90,12 @@ class AuthController extends Notifier<AuthState> {
     } on ApiException {
       // 서버에서 토큰을 지우지 못해도 이 기기에서는 로그아웃한다.
     }
-    await tokenStorage.clear();
+    await forget();
+  }
+
+  /// 서버에 알리지 않고 이 기기의 토큰만 지운다. 탈퇴한 뒤처럼 서버에서 이미 끝난 경우에 쓴다.
+  Future<void> forget() async {
+    await ref.read(tokenStorageProvider).clear();
     state = const Unauthenticated();
   }
 }
