@@ -18,3 +18,9 @@
 | 용돈 요청 | 자녀가 요청하고 보호자가 완료·거절 |
 | 신고·문의·공지 | 신고와 문의 보내기, 공지 보기 |
 
+## 기술 스택
+
+- Flutter
+- Firebase Cloud Messaging (푸시 알림)
+- STOMP over WebSocket (채팅·위치·SOS 실시간 수신)
+
