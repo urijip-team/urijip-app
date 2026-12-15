@@ -1,21 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:urijip_app/core/network/api_exception.dart';
 import 'package:urijip_app/features/family/application/family_controller.dart';
-import 'package:urijip_app/features/family/data/family_models.dart';
 import 'package:urijip_app/features/family/data/family_repository.dart';
 
-const _family = Family(
-  id: 3,
-  name: '우리 가족',
-  inviteCode: 'AB12CD',
-  suspended: false,
-);
+import '../../helpers/fake_family_repository.dart';
 
 void main() {
   Future<ProviderContainer> containerWith(
-    _FakeFamilyRepository repository, {
+    FakeFamilyRepository repository, {
     bool loggedIn = true,
   }) async {
     FlutterSecureStorage.setMockInitialValues(
@@ -32,19 +25,19 @@ void main() {
   }
 
   test('로그인했으면 내 가족을 불러온다', () async {
-    final container = await containerWith(_FakeFamilyRepository(_family));
+    final container = await containerWith(FakeFamilyRepository());
 
     expect(await container.read(familyControllerProvider.future), isNotNull);
   });
 
   test('가족이 없으면(FAMILY_NOT_FOUND) null이다', () async {
-    final container = await containerWith(_FakeFamilyRepository(null));
+    final container = await containerWith(FakeFamilyRepository(null));
 
     expect(await container.read(familyControllerProvider.future), isNull);
   });
 
   test('로그인하지 않았으면 부르지 않고 null이다', () async {
-    final repository = _FakeFamilyRepository(_family);
+    final repository = FakeFamilyRepository();
     final container = await containerWith(repository, loggedIn: false);
 
     expect(await container.read(familyControllerProvider.future), isNull);
@@ -52,37 +45,11 @@ void main() {
   });
 
   test('초대 코드로 참여하면 그 가족이 된다', () async {
-    final container = await containerWith(_FakeFamilyRepository(null));
+    final container = await containerWith(FakeFamilyRepository(null));
     await container.read(familyControllerProvider.future);
 
     await container.read(familyControllerProvider.notifier).join('AB12CD');
 
     expect(container.read(familyControllerProvider).value?.name, '우리 가족');
   });
-}
-
-class _FakeFamilyRepository implements FamilyRepository {
-  _FakeFamilyRepository(this.myFamily);
-
-  final Family? myFamily;
-  int getMyFamilyCount = 0;
-
-  @override
-  Future<Family> getMyFamily() async {
-    getMyFamilyCount++;
-    if (myFamily == null) {
-      throw const ApiException(
-        code: 'FAMILY_NOT_FOUND',
-        message: '참여한 가족이 없습니다',
-        statusCode: 404,
-      );
-    }
-    return myFamily!;
-  }
-
-  @override
-  Future<Family> join(String inviteCode) async => _family;
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

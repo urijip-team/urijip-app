@@ -3,12 +3,22 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:urijip_app/app.dart';
 import 'package:urijip_app/features/auth/data/auth_repository.dart';
+import 'package:urijip_app/features/family/data/family_repository.dart';
+
+import 'helpers/fake_family_repository.dart';
 
 void main() {
   testWidgets('저장된 토큰이 없으면 로그인 화면을 띄운다', (tester) async {
     FlutterSecureStorage.setMockInitialValues({});
 
-    await tester.pumpWidget(const ProviderScope(child: UrijipApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          familyRepositoryProvider.overrideWithValue(FakeFamilyRepository()),
+        ],
+        child: const UrijipApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('로그인'), findsOneWidget);
@@ -20,7 +30,14 @@ void main() {
       'refreshToken': 'refresh',
     });
 
-    await tester.pumpWidget(const ProviderScope(child: UrijipApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          familyRepositoryProvider.overrideWithValue(FakeFamilyRepository()),
+        ],
+        child: const UrijipApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('채팅'));
@@ -38,7 +55,10 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [authRepositoryProvider.overrideWithValue(authRepository)],
+        overrides: [
+          authRepositoryProvider.overrideWithValue(authRepository),
+          familyRepositoryProvider.overrideWithValue(FakeFamilyRepository()),
+        ],
         child: const UrijipApp(),
       ),
     );

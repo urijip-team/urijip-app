@@ -66,14 +66,15 @@ void main() {
     expect(find.text('이미 가입된 이메일입니다'), findsOneWidget);
   });
 
-  testWidgets('가입하면 로그인 화면을 떠난다', (tester) async {
+  testWidgets('가입하면 가족 만들기·참여 화면으로 간다', (tester) async {
     final repo = _FakeAuthRepository();
     await openSignup(tester, repo);
 
     await fill(tester);
 
     expect(repo.signedUp, isTrue);
-    expect(find.text('가입하기'), findsNothing);
+    // 갓 가입해 가족이 없으므로 가족 만들기·참여로 간다.
+    expect(find.text('가족과 함께 시작해요'), findsOneWidget);
   });
 }
 
