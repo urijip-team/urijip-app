@@ -1,41 +1,17 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:urijip_app/app.dart';
 import 'package:urijip_app/core/format.dart';
 import 'package:urijip_app/core/network/page_result.dart';
-import 'package:urijip_app/features/family/data/family_repository.dart';
 import 'package:urijip_app/features/notice/data/notice_repository.dart';
 
-import '../../helpers/fake_family_repository.dart';
+import '../../helpers/pump_app.dart';
 
 void main() {
-  setUp(() {
-    FlutterSecureStorage.setMockInitialValues({
-      'accessToken': 'access',
-      'refreshToken': 'refresh',
-    });
-  });
-
-  Future<void> openNotices(
-    WidgetTester tester,
-    _FakeNoticeRepository repo,
-  ) async {
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          familyRepositoryProvider.overrideWithValue(FakeFamilyRepository()),
-          noticeRepositoryProvider.overrideWithValue(repo),
-        ],
-        child: const UrijipApp(),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('더보기'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('공지사항'));
-    await tester.pumpAndSettle();
-  }
+  Future<void> openNotices(WidgetTester tester, _FakeNoticeRepository repo) =>
+      openMoreMenu(
+        tester,
+        '공지사항',
+        overrides: [noticeRepositoryProvider.overrideWithValue(repo)],
+      );
 
   testWidgets('제목을 누르면 내용을 펼친다', (tester) async {
     await openNotices(tester, _FakeNoticeRepository(totalPages: 1));
