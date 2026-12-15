@@ -1,6 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:urijip_app/features/album/data/album_models.dart' show Photo;
+import 'package:urijip_app/features/album/presentation/album_screen.dart';
+import 'package:urijip_app/features/album/presentation/albums_screen.dart';
+import 'package:urijip_app/features/album/presentation/photo_screen.dart';
 import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
 import 'package:urijip_app/features/auth/presentation/signup_screen.dart';
@@ -34,6 +38,30 @@ const _tabs = [
 
 /// 만든 탭의 화면. 여기에 없는 탭은 [PlaceholderScreen]이다.
 final _tabRoutes = <String, GoRoute>{
+  '/album': GoRoute(
+    path: '/album',
+    builder: (context, state) => const AlbumsScreen(),
+    routes: [
+      GoRoute(
+        path: ':albumId',
+        builder: (context, state) =>
+            AlbumScreen(albumId: int.parse(state.pathParameters['albumId']!)),
+        routes: [
+          // 사진은 격자에서 extra로 받는다. 없으면 앨범으로 돌아간다.
+          GoRoute(
+            path: 'photos/:photoId',
+            redirect: (context, state) => state.extra is Photo
+                ? null
+                : '/album/${state.pathParameters['albumId']}',
+            builder: (context, state) => PhotoScreen(
+              albumId: int.parse(state.pathParameters['albumId']!),
+              photo: state.extra! as Photo,
+            ),
+          ),
+        ],
+      ),
+    ],
+  ),
   '/calendar': GoRoute(
     path: '/calendar',
     builder: (context, state) => const CalendarScreen(),
