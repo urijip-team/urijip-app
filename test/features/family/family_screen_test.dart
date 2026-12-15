@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/app.dart';
 import 'package:urijip_app/core/network/api_exception.dart';
 import 'package:urijip_app/features/family/data/family_repository.dart';
@@ -91,5 +92,18 @@ void main() {
 
     expect(find.text('방장 권한이 필요합니다'), findsOneWidget);
     expect(find.text('AB12CD'), findsOneWidget);
+  });
+
+  testWidgets('내 호칭을 바꾸면 멤버 목록에 바로 보인다', (tester) async {
+    await openFamily(tester);
+
+    await tester.tap(find.byTooltip('내 호칭 바꾸기'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, ' 막내 ');
+    await tester.tap(find.text('저장'));
+    await tester.pumpAndSettle();
+
+    expect(repository.calls, ['nickname 3 막내']);
+    expect(find.text('막내'), findsOneWidget);
   });
 }

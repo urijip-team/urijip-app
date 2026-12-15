@@ -14,6 +14,12 @@ class MoreScreen extends ConsumerWidget {
       body: ListView(
         children: [
           ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: const Text('내 프로필'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/more/profile'),
+          ),
+          ListTile(
             leading: const Icon(Icons.family_restroom),
             title: const Text('우리 가족'),
             trailing: const Icon(Icons.chevron_right),
@@ -24,6 +30,18 @@ class MoreScreen extends ConsumerWidget {
             title: const Text('공지사항'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go('/more/notices'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.notifications_outlined),
+            title: const Text('알림 설정'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/more/notification-settings'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.support_agent),
+            title: const Text('1:1 문의'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/more/inquiries'),
           ),
           ListTile(
             leading: const Icon(Icons.logout),
