@@ -39,3 +39,19 @@ API는 [urijip-server](https://github.com/urijip-team/urijip-server)가 제공�
 { "success": false, "data": null, "error": { "code": "FAMILY_NOT_MEMBER", "message": "해당 가족의 멤버가 아닙니다." } }
 ```
 
+### 실시간 (WebSocket · STOMP)
+
+`/ws`로 연결하고, CONNECT 프레임에 `Authorization: Bearer <Access 토큰>` 헤더를 넣습니다. 하트비트는 10초입니다.
+
+| 방향 | 경로 | 내용 |
+| --- | --- | --- |
+| 보내기 | `/pub/chat` | 채팅 메시지 |
+| 보내기 | `/pub/chat/read` | 채팅 읽음 |
+| 보내기 | `/pub/location` | 내 위치 |
+| 구독 | `/sub/family/{familyId}/chat` | 새 채팅 메시지 |
+| 구독 | `/sub/family/{familyId}/read` | 가족의 읽음 위치 |
+| 구독 | `/sub/family/{familyId}/location` | 가족의 위치 |
+| 구독 | `/sub/family/{familyId}/sos` | SOS |
+
+연결이나 구독이 거절되면 ERROR 프레임의 `message` 헤더에 에러 코드(`INVALID_TOKEN`, `FAMILY_NOT_MEMBER` 등)가 옵니다.
+
