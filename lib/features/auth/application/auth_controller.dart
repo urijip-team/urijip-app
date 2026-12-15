@@ -66,6 +66,18 @@ class AuthController extends Notifier<AuthState> {
     state = Authenticated(result.user);
   }
 
+  /// 가입하고 바로 로그인한다.
+  Future<void> signup({
+    required String email,
+    required String password,
+    required String name,
+  }) async {
+    await ref
+        .read(authRepositoryProvider)
+        .signup(email: email, password: password, name: name);
+    await login(email: email, password: password);
+  }
+
   Future<void> logout() async {
     final tokenStorage = ref.read(tokenStorageProvider);
     final refreshToken = await tokenStorage.readRefreshToken();
