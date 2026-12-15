@@ -13,6 +13,7 @@ import 'package:urijip_app/features/calendar/data/schedule_models.dart';
 import 'package:urijip_app/features/calendar/presentation/calendar_screen.dart';
 import 'package:urijip_app/features/calendar/presentation/schedule_form_screen.dart';
 import 'package:urijip_app/features/calendar/presentation/todos_screen.dart';
+import 'package:urijip_app/features/chat/presentation/chat_screen.dart';
 import 'package:urijip_app/features/family/application/family_controller.dart';
 import 'package:urijip_app/features/family/data/family_models.dart';
 import 'package:urijip_app/features/family/presentation/family_create_screen.dart';
@@ -38,6 +39,10 @@ const _tabs = [
 
 /// 만든 탭의 화면. 여기에 없는 탭은 [PlaceholderScreen]이다.
 final _tabRoutes = <String, GoRoute>{
+  '/chat': GoRoute(
+    path: '/chat',
+    builder: (context, state) => const ChatScreen(),
+  ),
   '/album': GoRoute(
     path: '/album',
     builder: (context, state) => const AlbumsScreen(),

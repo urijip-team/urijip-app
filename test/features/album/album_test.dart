@@ -13,6 +13,7 @@ import 'package:urijip_app/features/album/data/photo_picker.dart';
 import 'package:urijip_app/features/family/data/family_repository.dart';
 
 import '../../helpers/fake_family_repository.dart';
+import '../../helpers/fake_photo_picker.dart';
 
 /// subject가 1(엄마)인 Access 토큰.
 final _token =
@@ -29,7 +30,7 @@ Photo _photo(int id, {int uploaderId = 1}) => Photo(
 
 void main() {
   late _FakeAlbumRepository repository;
-  late _FakePhotoPicker picker;
+  late FakePhotoPicker picker;
 
   setUp(() {
     FlutterSecureStorage.setMockInitialValues({
@@ -37,7 +38,7 @@ void main() {
       'refreshToken': 'refresh',
     });
     repository = _FakeAlbumRepository();
-    picker = _FakePhotoPicker();
+    picker = FakePhotoPicker();
   });
 
   Future<void> openAlbumTab(WidgetTester tester) async {
@@ -162,17 +163,6 @@ const _album = Album(
   photoCount: 0,
   createdBy: 1,
 );
-
-class _FakePhotoPicker implements PhotoPicker {
-  List<PhotoFile> files = const [];
-  final limits = <int>[];
-
-  @override
-  Future<List<PhotoFile>> pickMany({required int limit}) async {
-    limits.add(limit);
-    return files;
-  }
-}
 
 class _FakeAlbumRepository implements AlbumRepository {
   final albums = <Album>[];

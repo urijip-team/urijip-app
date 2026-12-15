@@ -40,9 +40,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('채팅'));
-    await tester.pumpAndSettle();
-
+    // 첫 탭은 지도다(아직 준비 중).
+    expect(find.text('지도'), findsWidgets);
     expect(find.text('준비 중입니다.'), findsOneWidget);
   });
 
