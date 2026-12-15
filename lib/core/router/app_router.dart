@@ -5,7 +5,9 @@ import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
 import 'package:urijip_app/features/auth/presentation/signup_screen.dart';
 import 'package:urijip_app/features/auth/presentation/splash_screen.dart';
+import 'package:urijip_app/features/calendar/data/schedule_models.dart';
 import 'package:urijip_app/features/calendar/presentation/calendar_screen.dart';
+import 'package:urijip_app/features/calendar/presentation/schedule_form_screen.dart';
 import 'package:urijip_app/features/family/application/family_controller.dart';
 import 'package:urijip_app/features/family/data/family_models.dart';
 import 'package:urijip_app/features/family/presentation/family_create_screen.dart';
@@ -34,6 +36,22 @@ final _tabRoutes = <String, GoRoute>{
   '/calendar': GoRoute(
     path: '/calendar',
     builder: (context, state) => const CalendarScreen(),
+    routes: [
+      // 새 일정은 ?date=2026-12-15, 고칠 일정은 extra로 받는다.
+      GoRoute(
+        path: 'schedule',
+        builder: (context, state) {
+          final schedule = state.extra as Schedule?;
+          final date = DateTime.tryParse(
+            state.uri.queryParameters['date'] ?? '',
+          );
+          return ScheduleFormScreen(
+            day: schedule?.startAt ?? date ?? DateTime.now(),
+            schedule: schedule,
+          );
+        },
+      ),
+    ],
   ),
 };
 

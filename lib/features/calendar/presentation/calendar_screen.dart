@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/features/calendar/application/calendar_providers.dart';
 import 'package:urijip_app/features/calendar/data/schedule_models.dart';
@@ -18,6 +19,18 @@ class CalendarScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('캘린더')),
+      floatingActionButton: FloatingActionButton(
+        tooltip: '일정 추가',
+        onPressed: () => context.go(
+          Uri(
+            path: '/calendar/schedule',
+            queryParameters: {
+              'date': selected.toIso8601String().substring(0, 10),
+            },
+          ).toString(),
+        ),
+        child: const Icon(Icons.add),
+      ),
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         children: [
@@ -70,14 +83,18 @@ class CalendarScreen extends ConsumerWidget {
                 ),
               ),
             ],
-            data: (value) => _dayItems(value, selected),
+            data: (value) => _dayItems(context, value, selected),
           ),
         ],
       ),
     );
   }
 
-  List<Widget> _dayItems(MonthlySchedule month, DateTime day) {
+  List<Widget> _dayItems(
+    BuildContext context,
+    MonthlySchedule month,
+    DateTime day,
+  ) {
     final birthdays = month.birthdaysOn(day);
     final schedules = month.schedulesOn(day);
     if (birthdays.isEmpty && schedules.isEmpty) {
@@ -94,7 +111,11 @@ class CalendarScreen extends ConsumerWidget {
           leading: const Icon(Icons.cake_outlined),
           title: Text('${birthday.name} 생일'),
         ),
-      for (final schedule in schedules) ScheduleTile(schedule: schedule),
+      for (final schedule in schedules)
+        ScheduleTile(
+          schedule: schedule,
+          onTap: () => context.go('/calendar/schedule', extra: schedule),
+        ),
     ];
   }
 }
