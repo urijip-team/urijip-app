@@ -18,7 +18,16 @@ class CalendarScreen extends ConsumerWidget {
     final data = monthly.value;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('캘린더')),
+      appBar: AppBar(
+        title: const Text('캘린더'),
+        actions: [
+          TextButton.icon(
+            onPressed: () => context.go('/calendar/todos'),
+            icon: const Icon(Icons.checklist),
+            label: const Text('할 일'),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         tooltip: '일정 추가',
         onPressed: () => context.go(
