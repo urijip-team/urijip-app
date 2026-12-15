@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/core/network/api_exception.dart';
 import 'package:urijip_app/features/auth/application/auth_controller.dart';
@@ -94,6 +95,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   FilledButton(
                     onPressed: _submitting ? null : _submit,
                     child: Text(_submitting ? '로그인 중…' : '로그인'),
+                  ),
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () => context.go('/login/signup'),
+                    child: const Text('처음이세요? 회원가입'),
                   ),
                 ],
               ),

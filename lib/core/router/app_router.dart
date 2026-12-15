@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
+import 'package:urijip_app/features/auth/presentation/signup_screen.dart';
 import 'package:urijip_app/features/auth/presentation/splash_screen.dart';
 import 'package:urijip_app/features/home/presentation/home_shell.dart';
 import 'package:urijip_app/features/home/presentation/more_screen.dart';
@@ -32,7 +33,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/splash',
         builder: (context, state) => const SplashScreen(),
       ),
-      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
+        routes: [
+          GoRoute(
+            path: 'signup',
+            builder: (context, state) => const SignupScreen(),
+          ),
+        ],
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             HomeShell(navigationShell: navigationShell),
@@ -66,8 +76,8 @@ final routerProvider = Provider<GoRouter>((ref) {
 String? _redirect(AuthState auth, String location) {
   return switch (auth) {
     AuthUnknown() => location == '/splash' ? null : '/splash',
-    Unauthenticated() => location == '/login' ? null : '/login',
+    Unauthenticated() => location.startsWith('/login') ? null : '/login',
     Authenticated() =>
-      location == '/login' || location == '/splash' ? '/map' : null,
+      location.startsWith('/login') || location == '/splash' ? '/map' : null,
   };
 }
