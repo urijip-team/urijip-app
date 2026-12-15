@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/core/format.dart';
 import 'package:urijip_app/features/inquiry/application/inquiries_controller.dart';
@@ -13,6 +14,11 @@ class InquiriesScreen extends ConsumerWidget {
     final inquiries = ref.watch(inquiriesControllerProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('1:1 문의')),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.go('/more/inquiries/new'),
+        icon: const Icon(Icons.edit),
+        label: const Text('문의하기'),
+      ),
       body: inquiries.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(

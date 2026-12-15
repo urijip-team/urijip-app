@@ -15,6 +15,7 @@ import 'package:urijip_app/features/home/presentation/home_shell.dart';
 import 'package:urijip_app/features/home/presentation/more_screen.dart';
 import 'package:urijip_app/features/home/presentation/placeholder_screen.dart';
 import 'package:urijip_app/features/inquiry/presentation/inquiries_screen.dart';
+import 'package:urijip_app/features/inquiry/presentation/inquiry_form_screen.dart';
 import 'package:urijip_app/features/notice/presentation/notices_screen.dart';
 import 'package:urijip_app/features/settings/presentation/notification_settings_screen.dart';
 
@@ -111,6 +112,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'inquiries',
                     builder: (context, state) => const InquiriesScreen(),
+                    routes: [
+                      GoRoute(
+                        path: 'new',
+                        builder: (context, state) => const InquiryFormScreen(),
+                      ),
+                    ],
                   ),
                 ],
               ),
