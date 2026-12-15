@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:urijip_app/features/family/application/family_controller.dart';
 import 'package:urijip_app/features/family/application/family_members_provider.dart';
 import 'package:urijip_app/features/family/data/family_models.dart';
+import 'package:urijip_app/features/family/presentation/invite_code_tile.dart';
 
 /// 우리 가족: 가족 이름, 초대 코드, 멤버.
 class FamilyScreen extends ConsumerWidget {
@@ -25,6 +26,8 @@ class FamilyScreen extends ConsumerWidget {
                 title: Text('관리자가 정지한 가족입니다'),
                 subtitle: Text('SOS와 위치 공유만 쓸 수 있습니다.'),
               ),
+            if (family != null) InviteCodeTile(family: family),
+            const Divider(),
             const ListTile(title: Text('멤버')),
             ...members.when(
               data: (list) => list.map(_MemberTile.new),
