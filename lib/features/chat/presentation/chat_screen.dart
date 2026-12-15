@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:urijip_app/core/network/api_exception.dart';
+import 'package:urijip_app/features/album/data/photo_picker.dart';
 import 'package:urijip_app/features/chat/application/chat_controller.dart';
 import 'package:urijip_app/features/chat/presentation/message_bubble.dart';
 import 'package:urijip_app/features/family/application/family_controller.dart';
@@ -15,6 +17,7 @@ class ChatScreen extends ConsumerStatefulWidget {
 
 class _ChatScreenState extends ConsumerState<ChatScreen> {
   final _input = TextEditingController();
+  bool _sendingImage = false;
 
   @override
   void dispose() {
@@ -33,6 +36,24 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('연결 중입니다. 잠시 뒤에 다시 보내 주세요.')),
       );
+    }
+  }
+
+  Future<void> _sendImage() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final image = await ref.read(photoPickerProvider).pickOne();
+    if (image == null) {
+      return;
+    }
+    setState(() => _sendingImage = true);
+    try {
+      await ref.read(chatControllerProvider.notifier).sendImage(image);
+    } on ApiException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.message)));
+    } finally {
+      if (mounted) {
+        setState(() => _sendingImage = false);
+      }
     }
   }
 
@@ -100,6 +121,18 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
               child: Row(
                 children: [
+                  IconButton(
+                    tooltip: '사진 보내기',
+                    icon: _sendingImage
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.photo_outlined),
+                    onPressed: _sendingImage || !chat.hasValue
+                        ? null
+                        : _sendImage,
+                  ),
                   Expanded(
                     child: TextField(
                       controller: _input,

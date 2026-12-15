@@ -26,4 +26,18 @@ class PhotoPicker {
         PhotoFile(name: file.name, bytes: await file.readAsBytes()),
     ];
   }
+
+  /// 한 장을 고른다. 고르지 않으면 `null`.
+  Future<PhotoFile?> pickOne() async {
+    final picked = await _picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 2048,
+      maxHeight: 2048,
+      imageQuality: 85,
+    );
+    if (picked == null) {
+      return null;
+    }
+    return PhotoFile(name: picked.name, bytes: await picked.readAsBytes());
+  }
 }
