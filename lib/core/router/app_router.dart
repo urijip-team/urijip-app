@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:urijip_app/features/album/presentation/albums_screen.dart';
 import 'package:urijip_app/features/auth/application/auth_controller.dart';
 import 'package:urijip_app/features/auth/presentation/login_screen.dart';
 import 'package:urijip_app/features/auth/presentation/signup_screen.dart';
@@ -34,6 +35,10 @@ const _tabs = [
 
 /// 만든 탭의 화면. 여기에 없는 탭은 [PlaceholderScreen]이다.
 final _tabRoutes = <String, GoRoute>{
+  '/album': GoRoute(
+    path: '/album',
+    builder: (context, state) => const AlbumsScreen(),
+  ),
   '/calendar': GoRoute(
     path: '/calendar',
     builder: (context, state) => const CalendarScreen(),
