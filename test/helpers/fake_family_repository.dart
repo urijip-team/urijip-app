@@ -92,5 +92,22 @@ class FakeFamilyRepository implements FamilyRepository {
   }
 
   @override
+  Future<void> changeMyNickname(int familyId, String? nickname) async {
+    calls.add('nickname $familyId $nickname');
+    members = [
+      for (final m in members)
+        m.userId == 2
+            ? FamilyMember(
+                userId: m.userId,
+                name: m.name,
+                profileImageUrl: null,
+                nickname: nickname,
+                role: m.role,
+              )
+            : m,
+    ];
+  }
+
+  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

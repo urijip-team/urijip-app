@@ -41,4 +41,12 @@ class FamilyRepository {
   /// `POST /api/families/{familyId}/invite-code`. 방장만 새 코드를 받을 수 있다.
   Future<Family> reissueInviteCode(int familyId) =>
       _api.post('/api/families/$familyId/invite-code', parse: _family);
+
+  /// `PATCH /api/families/{familyId}/members/me`. 가족 안에서 불릴 이름을 바꾼다.
+  /// `null`을 보내면 지워져 원래 이름으로 보인다.
+  Future<void> changeMyNickname(int familyId, String? nickname) => _api.patch(
+    '/api/families/$familyId/members/me',
+    body: {'nickname': nickname},
+    parse: (_) {},
+  );
 }

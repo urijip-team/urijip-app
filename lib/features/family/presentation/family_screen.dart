@@ -4,6 +4,7 @@ import 'package:urijip_app/features/family/application/family_controller.dart';
 import 'package:urijip_app/features/family/application/family_members_provider.dart';
 import 'package:urijip_app/features/family/data/family_models.dart';
 import 'package:urijip_app/features/family/presentation/invite_code_tile.dart';
+import 'package:urijip_app/features/family/presentation/nickname_dialog.dart';
 
 /// 우리 가족: 가족 이름, 초대 코드, 멤버.
 class FamilyScreen extends ConsumerWidget {
@@ -15,7 +16,18 @@ class FamilyScreen extends ConsumerWidget {
     final members = ref.watch(familyMembersProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(family?.name ?? '우리 가족')),
+      appBar: AppBar(
+        title: Text(family?.name ?? '우리 가족'),
+        actions: [
+          if (family != null)
+            IconButton(
+              tooltip: '내 호칭 바꾸기',
+              icon: const Icon(Icons.badge_outlined),
+              onPressed: () =>
+                  showNicknameDialog(context, ref, familyId: family.id),
+            ),
+        ],
+      ),
       body: RefreshIndicator(
         onRefresh: () => ref.refresh(familyMembersProvider.future),
         child: ListView(
