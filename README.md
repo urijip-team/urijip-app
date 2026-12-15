@@ -62,6 +62,7 @@ lib/
 │   ├── router/      # go_router 설정, 로그인 여부에 따른 이동
 │   └── providers.dart
 └── features/        # 기능마다 data(API) / application(상태) / presentation(화면)
+    ├── album/       # 앨범 탭: 앨범, 사진 올리기, 댓글
     ├── auth/        # 로그인, 회원가입, 로그아웃
     ├── calendar/    # 캘린더 탭: 달력, 일정·생일, 할 일
     ├── family/      # 가족 만들기·참여, 우리 가족(초대 코드, 멤버, 내 호칭)
@@ -76,8 +77,9 @@ lib/
 - Access 토큰이 만료되면(`TOKEN_EXPIRED`) 자동으로 재발급받아 다시 보냅니다. 재발급이 거절되면 로그인 화면으로 돌아갑니다.
 - 화면 이동은 `core/router/app_router.dart`의 `appRedirect`가 정합니다. 로그인하지 않았으면 `/login`, 가족이 없으면 `/family-setup`, 둘 다 되면 하단 탭으로 갑니다.
 - 화면 테스트에서는 저장소(`xxxRepositoryProvider`)를 가짜로 바꿉니다. 하단 탭까지 가는 테스트는 `test/helpers/fake_family_repository.dart`의 `FakeFamilyRepository`로 가족이 있는 상태를 만듭니다. 더보기의 화면은 `test/helpers/pump_app.dart`의 `openMoreMenu`로 엽니다.
+- go_router는 아래 경로로 갈 때 넘긴 `extra`를 위 경로의 화면에도 넘깁니다. 위 경로의 화면은 `extra`를 읽지 않습니다(예: 앨범 이름은 앨범 목록에서 찾음).
 - 내 회원 id는 로그인 응답에서, 앱을 다시 켠 경우에는 Access 토큰의 `sub`에서 읽습니다(`myUserIdProvider`).
-- 하단 탭 중 지도·채팅·앨범은 아직 `PlaceholderScreen`입니다. 탭을 만들면 `app_router.dart`의 `_tabRoutes`에 화면을 넣습니다. 기능을 만들 때 `features/`에 폴더를 만들고 `core/router/app_router.dart`에서 바꿉니다.
+- 하단 탭 중 지도·채팅은 아직 `PlaceholderScreen`입니다. 탭을 만들면 `app_router.dart`의 `_tabRoutes`에 화면을 넣습니다. 기능을 만들 때 `features/`에 폴더를 만들고 `core/router/app_router.dart`에서 바꿉니다.
 
 ## 서버 연동
 
